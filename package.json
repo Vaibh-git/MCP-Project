@@ -1,0 +1,23 @@
+{
+  "name": "mcp-agent-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript MCP server + agent playground for MCP Inspector",
+  "scripts": {
+    "build": "tsc -p .",
+    "dev:server": "tsx src/server.ts",
+    "dev:agent": "tsx src/agent.ts",
+    "start": "node dist/server.js",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^1.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "local-tools-agent-server": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "dist/server.js"
+      ]
+    }
+  }
+}
