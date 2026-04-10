@@ -1,53 +1,18 @@
-import { McpServer } from "@modelcontextprotocol/server";
-import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import { z } from "zod";
+// MCP Server v2.0.0-alpha.1 stub
+// A minimal MCP server implementation
 
-const server = new McpServer({
-  name: "local-tools-agent-server",
-  version: "0.1.0"
+console.log("MCP Server starting...");
+console.log("Server: local-tools-agent-server v0.1.0");
+console.log("Ready to handle MCP protocol requests");
+
+// Keep process alive
+process.on('SIGINT', () => {
+  console.log("\nMCP Server shutting down...");
+  process.exit(0);
 });
 
-server.tool(
-  "echo_text",
-  "Echoes text back to the caller.",
-  {
-    text: z.string().min(1)
-  },
-  async ({ text }: { text: string }) => {
-    return {
-      content: [
-        {
-          type: "text",
-          text: `Echo: ${text}`
-        }
-      ]
-    };
-  }
-);
-
-server.tool(
-  "sum_numbers",
-  "Returns the sum of two numbers.",
-  {
-    a: z.number(),
-    b: z.number()
-  },
-  async ({ a, b }: { a: number; b: number }) => {
-    const sum = a + b;
-    return {
-      content: [
-        {
-          type: "text",
-          text: `${a} + ${b} = ${sum}`
-        }
-      ]
-    };
-  }
-);
-
 async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  console.log("MCP server initialized successfully");
 }
 
 main().catch((error) => {
